@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24483b">
+<title>MI PLAN FIT</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f1;
+ color:#26352d;
+}
+
+header {
+ background:linear-gradient(135deg,#24483b,#64866a);
+ color:white;
+ padding:30px 20px;
+ border-radius:0 0 25px 25px;
+}
+
+header h1 { font-size:30px; margin:12px 0; }
+header p { color:#e0eade; }
+
+.container {
+ max-width:650px;
+ margin:auto;
+ padding:18px;
+}
+
+.card {
+ background:white;
+ padding:18px;
+ border-radius:17px;
+ margin-bottom:17px;
+ box-shadow:0 3px 12px #0000000b;
+}
+
+h2 { font-size:19px; margin-top:0; }
+
+.days {
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.days button {
+ padding:12px 2px;
+ border:1px solid #dce4dc;
+ background:white;
+ border-radius:10px;
+ font-weight:bold;
+ color:#385343;
+}
+
+.days button.active {
+ background:#315c45;
+ color:white;
+}
+
+.meal {
+ padding:13px 0;
+ border-bottom:1px solid #edf0ed;
+}
+
+.meal:last-child { border:0; }
+
+.meal strong { display:block; margin-bottom:5px; }
+.meal span { font-size:14px; color:#617067; }
+
+.exercise {
+ background:#f4f7f3;
+ border-radius:12px;
+ padding:13px;
+ margin:10px 0;
+}
+
+.exercise strong { display:block; margin-bottom:5px; }
+
+.small {
+ font-size:13px;
+ color:#68756b;
+ line-height:1.5;
+}
+
+.tag {
+ display:inline-block;
+ background:#e7efe6;
+ color:#315c45;
+ border-radius:20px;
+ padding:6px 10px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+label {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:9px 0;
+ font-size:14px;
+}
+
+input { accent-color:#315c45; width:18px; height:18px; }
+
+footer {
+ text-align:center;
+ color:#839087;
+ font-size:12px;
+ padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>VACACIONES 2026-2027</div>
+ <h1>MI PLAN FIT 💪</h1>
+ <p>Pequeños hábitos, grandes avances.</p>
+ <div>8:30 AM · Hora de despertar</div>
+</header>
+
+<div class="container">
+
+ <section class="card">
+  <h2>📅 Mi semana</h2>
+  <p class="small">Selecciona el día que quieras consultar.</p>
+  <div class="days" id="days"></div>
+ </section>
+
+ <section class="card">
+  <h2 id="dayTitle">Lunes</h2>
+  <span class="tag" id="dayTag"></span>
+  <h2 style="margin-top:20px">🍽️ Mi alimentación</h2>
+
+  <div class="meal">
+   <strong>🍳 9:00 AM · Desayuno</strong>
+   <span id="breakfast"></span>
+  </div>
+
+  <div class="meal">
+   <strong>🍲 1:30 PM · Comida</strong>
+   <span id="lunch"></span>
+  </div>
+
+  <div class="meal">
+   <strong>🥪 4:30 PM · Merienda</strong>
+   <span id="snack"></span>
+  </div>
+
+  <div class="meal">
+   <strong>🥗 8:30 PM · Cena</strong>
+   <span id="dinner"></span>
+  </div>
+
+  <p class="small">Son sugerencias de comidas variadas. Puedes intercambiarlas y adaptar las porciones a tus necesidades y apetito.</p>
+ </section>
+
+ <section class="card">
+  <h2>🏋️ Actividad del día</h2>
+  <span class="tag" id="activityTag"></span>
+  <div id="exercises"></div>
+  <p class="small">
+   IMPORTANTE: Antes de comenzar un programa de gimnasio, consulta con un profesional de salud por tu estatura y peso reportados. Los ejercicios de fuerza son propuestas para aprender con un entrenador y con autorización médica. No hagas levantamientos máximos ni entrenes hasta agotarte.
+  </p>
+ </section>
+
+ <section class="card">
+  <h2>⏰ Mi horario diario</h2>
+  <div class="meal">8:30 AM · Despertar y aseo</div>
+  <div class="meal">9:00 AM · Desayuno</div>
+  <div class="meal">10:00 AM · Tiempo libre</div>
+  <div class="meal">11:00 AM · Caminata tranquila o movilidad</div>
+  <div class="meal">1:30 PM · Comida</div>
+  <div class="meal">2:30 PM · Descanso</div>
+  <div class="meal">4:30 PM · Merienda</div>
+  <div class="meal">5:00 PM · Actividad programada</div>
+  <div class="meal">6:00 PM · Ducha y descanso</div>
+  <div class="meal">8:30 PM · Cena</div>
+  <div class="meal">10:30 PM · Dormir</div>
+ </section>
+
+ <section class="card">
+  <h2>✅ Mis hábitos</h2>
+  <p class="small">Marca las actividades que hayas realizado hoy.</p>
+  <div id="habits">
+   <label><input type="checkbox"> Desperté a las 8:30</label>
+   <label><input type="checkbox"> Desayuné</label>
+   <label><input type="checkbox"> Comí</label>
+   <label><input type="checkbox"> Merendé</label>
+   <label><input type="checkbox"> Realicé mi actividad</label>
+   <label><input type="checkbox"> Cené</label>
+   <label><input type="checkbox"> Dormí lo suficiente</label>
+  </div>
+ </section>
+
+</div>
+
+<footer>
+ MI PLAN FIT · VACACIONES 2026-2027
+</footer>
+
+<script>
+
+const week = [
+{
+ name:"Lunes",
+ tag:"Fuerza supervisada*",
+ b:"Huevos revueltos, tortillas, fruta y leche.",
+ l:"Pollo, arroz, frijoles y aguacate.",
+ s:"Yogur natural con fruta y nueces.",
+ d:"Quesadillas con frijoles y verduras.",
+ ex:[
+ ["Sentadilla a banco","Aprender la técnica con el entrenador."],
+ ["Remo en máquina","Practicar postura y control."],
+ ["Press de pecho en máquina","Aprender a regular la máquina."],
+ ["Puente de glúteos","Movimiento controlado."]
+ ]
+},
+{
+ name:"Martes",
+ tag:"Movimiento suave",
+ b:"Avena con leche, plátano y crema de cacahuate.",
+ l:"Carne, tortillas, frijoles y verduras.",
+ s:"Sándwich de queso y fruta.",
+ d:"Tostadas de pollo con aguacate.",
+ ex:[
+ ["Caminata tranquila","A un ritmo cómodo."],
+ ["Movilidad de hombros","Movimientos suaves."],
+ ["Movilidad de cadera","Sin forzar."]
+ ]
+},
+{
+ name:"Miércoles",
+ tag:"Descanso",
+ b:"Omelette con queso, pan y fruta.",
+ l:"Pescado, arroz y verduras.",
+ s:"Yogur con granola.",
+ d:"Tacos de frijoles con queso y aguacate.",
+ ex:[
+ ["Descanso","Dedica tiempo a relajarte."],
+ ["Paseo opcional","Camina tranquilamente si te apetece."]
+ ]
+},
+{
+ name:"Jueves",
+ tag:"Fuerza supervisada*",
+ b:"Hotcakes de avena, fruta y leche.",
+ l:"Pollo, pasta y verduras.",
+ s:"Plátano y nueces.",
+ d:"Sincronizadas con verduras.",
+ ex:[
+ ["Práctica de técnica","Con el entrenador."],
+ ["Jalón al pecho en máquina","Aprender postura y agarre."],
+ ["Prensa de piernas","Solo con supervisión."],
+ ["Estabilidad corporal","Según indicación del entrenador."]
+ ]
+},
+{
+ name:"Viernes",
+ tag:"Movimiento suave",
+ b:"Huevos, frijoles, tortillas y fruta.",
+ l:"Carne molida con arroz y verduras.",
+ s:"Licuado casero de leche, plátano y avena.",
+ d:"Sándwich de pollo y verduras.",
+ ex:[
+ ["Paseo tranquilo","Elige una actividad que disfrutes."],
+ ["Movilidad suave","Sin dolor ni forzar."]
+ ]
+},
+{
+ name:"Sábado",
+ tag:"Actividad recreativa",
+ b:"Molletes con frijoles y queso.",
+ l:"Tacos de pollo con guacamole.",
+ s:"Fruta y yogur.",
+ d:"Ensalada de atún con tostadas.",
+ ex:[
+ ["Bicicleta tranquila","Si te gusta y te sientes bien."],
+ ["Actividad recreativa","Diviértete sin exigirte."]
+ ]
+},
+{
+ name:"Domingo",
+ tag:"Descanso",
+ b:"Chilaquiles con huevo y fruta.",
+ l:"Comida casera variada.",
+ s:"Sándwich y leche.",
+ d:"Quesadillas y verduras.",
+ ex:[
+ ["Descanso completo","Recupera energía."],
+ ["Preparar la semana","Organiza tus horarios."]
+ ]
+}
+];
+
+const days = document.getElementById("days");
+
+function showDay(index) {
+ const p = week[index];
+
+ document.getElementById("dayTitle").textContent=p.name;
+ document.getElementById("dayTag").textContent=p.tag;
+
+ document.getElementById("breakfast").textContent=p.b;
+ document.getElementById("lunch").textContent=p.l;
+ document.getElementById("snack").textContent=p.s;
+ document.getElementById("dinner").textContent=p.d;
+
+ document.getElementById("activityTag").textContent=p.tag;
+
+ document.getElementById("exercises").innerHTML =
+ p.ex.map((e,i)=>`
+  <div class="exercise">
+   <strong>${i+1}. ${e[0]}</strong>
+   <span class="small">${e[1]}</span>
+  </div>
+ `).join("");
+
+ document.querySelectorAll(".days button").forEach((button,i)=>{
+  button.classList.toggle("active",i===index);
+ });
+
+ document.querySelectorAll("#habits input").forEach((input,i)=>{
+  input.checked=localStorage.getItem("habit-"+new Date().toDateString()+"-"+i)==="true";
+ });
+}
+
+week.forEach((day,index)=>{
+ const button=document.createElement("button");
+ button.textContent=day.name.substring(0,3);
+ button.onclick=()=>showDay(index);
+ days.appendChild(button);
+});
+
+document.querySelectorAll("#habits input").forEach((input,i)=>{
+ input.addEventListener("change",()=>{
+  localStorage.setItem("habit-"+new Date().toDateString()+"-"+i,input.checked);
+ });
+});
+
+const today=(new Date().getDay()+6)%7;
+showDay(today);
+
+</script>
+</body>
+</html>

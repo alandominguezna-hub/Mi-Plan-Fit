@@ -2,352 +2,125 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#24483b">
-<title>MI PLAN FIT</title>
-
+<title>MI PLAN FIT 2.0</title>
 <style>
-* { box-sizing:border-box; }
-
-body {
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f5f1;
- color:#26352d;
-}
-
-header {
- background:linear-gradient(135deg,#24483b,#64866a);
- color:white;
- padding:30px 20px;
- border-radius:0 0 25px 25px;
-}
-
-header h1 { font-size:30px; margin:12px 0; }
-header p { color:#e0eade; }
-
-.container {
- max-width:650px;
- margin:auto;
- padding:18px;
-}
-
-.card {
- background:white;
- padding:18px;
- border-radius:17px;
- margin-bottom:17px;
- box-shadow:0 3px 12px #0000000b;
-}
-
-h2 { font-size:19px; margin-top:0; }
-
-.days {
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:5px;
-}
-
-.days button {
- padding:12px 2px;
- border:1px solid #dce4dc;
- background:white;
- border-radius:10px;
- font-weight:bold;
- color:#385343;
-}
-
-.days button.active {
- background:#315c45;
- color:white;
-}
-
-.meal {
- padding:13px 0;
- border-bottom:1px solid #edf0ed;
-}
-
-.meal:last-child { border:0; }
-
-.meal strong { display:block; margin-bottom:5px; }
-.meal span { font-size:14px; color:#617067; }
-
-.exercise {
- background:#f4f7f3;
- border-radius:12px;
- padding:13px;
- margin:10px 0;
-}
-
-.exercise strong { display:block; margin-bottom:5px; }
-
-.small {
- font-size:13px;
- color:#68756b;
- line-height:1.5;
-}
-
-.tag {
- display:inline-block;
- background:#e7efe6;
- color:#315c45;
- border-radius:20px;
- padding:6px 10px;
- font-size:12px;
- font-weight:bold;
-}
-
-label {
- display:flex;
- align-items:center;
- gap:10px;
- padding:9px 0;
- font-size:14px;
-}
-
-input { accent-color:#315c45; width:18px; height:18px; }
-
-footer {
- text-align:center;
- color:#839087;
- font-size:12px;
- padding:20px;
-}
-
+:root{--green:#24483b;--green2:#54765d;--bg:#f3f6f1;--card:#fff;--ink:#26352d;--muted:#68766d;--line:#e3e9e2;--soft:#eaf1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:26px 18px 22px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:11px;letter-spacing:1.5px;opacity:.85}header h1{font-size:30px;margin:8px 0 4px}header p{margin:0;color:#e2eee4;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}
+button{font:inherit;cursor:pointer}.nav button,.day{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 5px;color:var(--ink);font-weight:650;font-size:13px}
+.nav button.active,.day.active{background:var(--green);color:#fff;border-color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #1a35200a}
+h2{font-size:19px;margin:0 0 9px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.day{padding:10px 1px;font-size:12px}
+.meal{padding:14px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.mealhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.mealhead strong{font-size:15px}.cost{font-size:12px;font-weight:750;color:var(--green);white-space:nowrap;background:var(--soft);padding:5px 8px;border-radius:20px}
+.meal p{margin:7px 0}.details{background:#f7f9f6;border-radius:11px;padding:11px;margin-top:9px;font-size:13px;line-height:1.55}.details ul,.details ol{padding-left:20px;margin:6px 0}
+.tag{display:inline-block;background:var(--soft);color:var(--green);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.exercise{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.exercise p{font-size:13px;line-height:1.5;margin:7px 0}.exercise b{color:var(--green)}
+.notice{background:#fff7e8;border:1px solid #f0dfb8;border-radius:13px;padding:13px;font-size:13px;line-height:1.55;color:#5c4a26}
+.good{background:var(--soft);padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.checkrow{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}.checkrow:last-child{border:0}input{accent-color:var(--green);width:18px;height:18px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:650px){main{padding:22px}.nav{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div>VACACIONES 2026-2027</div>
- <h1>MI PLAN FIT 💪</h1>
- <p>Pequeños hábitos, grandes avances.</p>
- <div>8:30 AM · Hora de despertar</div>
-</header>
-
-<div class="container">
-
- <section class="card">
-  <h2>📅 Mi semana</h2>
-  <p class="small">Selecciona el día que quieras consultar.</p>
-  <div class="days" id="days"></div>
- </section>
-
- <section class="card">
-  <h2 id="dayTitle">Lunes</h2>
-  <span class="tag" id="dayTag"></span>
-  <h2 style="margin-top:20px">🍽️ Mi alimentación</h2>
-
-  <div class="meal">
-   <strong>🍳 9:00 AM · Desayuno</strong>
-   <span id="breakfast"></span>
-  </div>
-
-  <div class="meal">
-   <strong>🍲 1:30 PM · Comida</strong>
-   <span id="lunch"></span>
-  </div>
-
-  <div class="meal">
-   <strong>🥪 4:30 PM · Merienda</strong>
-   <span id="snack"></span>
-  </div>
-
-  <div class="meal">
-   <strong>🥗 8:30 PM · Cena</strong>
-   <span id="dinner"></span>
-  </div>
-
-  <p class="small">Son sugerencias de comidas variadas. Puedes intercambiarlas y adaptar las porciones a tus necesidades y apetito.</p>
- </section>
-
- <section class="card">
-  <h2>🏋️ Actividad del día</h2>
-  <span class="tag" id="activityTag"></span>
-  <div id="exercises"></div>
-  <p class="small">
-   IMPORTANTE: Antes de comenzar un programa de gimnasio, consulta con un profesional de salud por tu estatura y peso reportados. Los ejercicios de fuerza son propuestas para aprender con un entrenador y con autorización médica. No hagas levantamientos máximos ni entrenes hasta agotarte.
-  </p>
- </section>
-
- <section class="card">
-  <h2>⏰ Mi horario diario</h2>
-  <div class="meal">8:30 AM · Despertar y aseo</div>
-  <div class="meal">9:00 AM · Desayuno</div>
-  <div class="meal">10:00 AM · Tiempo libre</div>
-  <div class="meal">11:00 AM · Caminata tranquila o movilidad</div>
-  <div class="meal">1:30 PM · Comida</div>
-  <div class="meal">2:30 PM · Descanso</div>
-  <div class="meal">4:30 PM · Merienda</div>
-  <div class="meal">5:00 PM · Actividad programada</div>
-  <div class="meal">6:00 PM · Ducha y descanso</div>
-  <div class="meal">8:30 PM · Cena</div>
-  <div class="meal">10:30 PM · Dormir</div>
- </section>
-
- <section class="card">
-  <h2>✅ Mis hábitos</h2>
-  <p class="small">Marca las actividades que hayas realizado hoy.</p>
-  <div id="habits">
-   <label><input type="checkbox"> Desperté a las 8:30</label>
-   <label><input type="checkbox"> Desayuné</label>
-   <label><input type="checkbox"> Comí</label>
-   <label><input type="checkbox"> Merendé</label>
-   <label><input type="checkbox"> Realicé mi actividad</label>
-   <label><input type="checkbox"> Cené</label>
-   <label><input type="checkbox"> Dormí lo suficiente</label>
-  </div>
- </section>
-
+<header><div class="eyebrow">VACACIONES · DICIEMBRE 2026 – FEBRERO 2027</div><h1>MI PLAN FIT 2.0 💪</h1><p>Tu organizador de comidas, hábitos y aprendizaje de movimiento.</p></header>
+<main>
+<div class="nav" id="nav">
+<button class="active" data-tab="week">📅 Mi semana</button>
+<button data-tab="food">🍽️ Alimentación</button>
+<button data-tab="gym">🏋️ Gimnasio</button>
 </div>
-
-<footer>
- MI PLAN FIT · VACACIONES 2026-2027
-</footer>
-
+<section id="week" class="tab">
+<div class="card"><h2>Elige tu día</h2><p class="muted">Selecciona un día para consultar las comidas y la actividad sugerida.</p><div class="days" id="days"></div></div>
+<div class="card"><h2 id="daytitle">Lunes</h2><span class="tag" id="daytag"></span><div id="daymeals"></div></div>
+<div class="card"><h2>Actividad del día</h2><div id="dayactivity"></div></div>
+<div class="card"><h2>Hábitos de hoy</h2><p class="muted">Las marcas se guardan en este navegador para el día actual.</p><div id="habits">
+<label class="checkrow"><input type="checkbox"> Desayuné y comí con regularidad</label>
+<label class="checkrow"><input type="checkbox"> Tomé agua durante el día</label>
+<label class="checkrow"><input type="checkbox"> Hice una actividad agradable o descansé</label>
+<label class="checkrow"><input type="checkbox"> Cené</label>
+<label class="checkrow"><input type="checkbox"> Me preparé para dormir a buena hora</label>
+</div></div>
+</section>
+<section id="food" class="tab" hidden>
+<div class="card"><h2>🍽️ Guía de comidas</h2><p class="muted">Recetas sencillas con ingredientes comunes. Cantidades orientativas para una porción; puedes ajustar las cantidades según tu apetito y necesidades, con apoyo de tu familia y un profesional de nutrición.</p><div class="notice">Los costos son aproximados en pesos mexicanos por porción y pueden variar bastante según mercado, temporada, marca y tamaño del paquete. No son precios verificados en una tienda específica.</div><div id="allfood"></div></div>
+</section>
+<section id="gym" class="tab" hidden>
+<div class="card"><h2>🏋️ Aprende los movimientos</h2><p class="muted">Guía educativa para reconocer ejercicios y conversar sobre técnica con un entrenador.</p>
+<div class="notice"><b>Antes de entrenar:</b> por tu edad, estatura y peso reportados, consulta primero con un pediatra o médico familiar para valorar tu crecimiento y estado nutricional. No empieces una rutina de fuerza ni box de contacto hasta recibir orientación profesional. Si te autorizan, trabaja con un entrenador con experiencia en adolescentes. No se indican pesos, series, repeticiones ni pruebas máximas en esta guía.</div>
+<div id="allgym"></div></div>
+</section>
+</main>
+<footer>MI PLAN FIT 2.0 · Las comidas son ejemplos, no una dieta clínica.</footer>
 <script>
-
-const week = [
-{
- name:"Lunes",
- tag:"Fuerza supervisada*",
- b:"Huevos revueltos, tortillas, fruta y leche.",
- l:"Pollo, arroz, frijoles y aguacate.",
- s:"Yogur natural con fruta y nueces.",
- d:"Quesadillas con frijoles y verduras.",
- ex:[
- ["Sentadilla a banco","Aprender la técnica con el entrenador."],
- ["Remo en máquina","Practicar postura y control."],
- ["Press de pecho en máquina","Aprender a regular la máquina."],
- ["Puente de glúteos","Movimiento controlado."]
- ]
-},
-{
- name:"Martes",
- tag:"Movimiento suave",
- b:"Avena con leche, plátano y crema de cacahuate.",
- l:"Carne, tortillas, frijoles y verduras.",
- s:"Sándwich de queso y fruta.",
- d:"Tostadas de pollo con aguacate.",
- ex:[
- ["Caminata tranquila","A un ritmo cómodo."],
- ["Movilidad de hombros","Movimientos suaves."],
- ["Movilidad de cadera","Sin forzar."]
- ]
-},
-{
- name:"Miércoles",
- tag:"Descanso",
- b:"Omelette con queso, pan y fruta.",
- l:"Pescado, arroz y verduras.",
- s:"Yogur con granola.",
- d:"Tacos de frijoles con queso y aguacate.",
- ex:[
- ["Descanso","Dedica tiempo a relajarte."],
- ["Paseo opcional","Camina tranquilamente si te apetece."]
- ]
-},
-{
- name:"Jueves",
- tag:"Fuerza supervisada*",
- b:"Hotcakes de avena, fruta y leche.",
- l:"Pollo, pasta y verduras.",
- s:"Plátano y nueces.",
- d:"Sincronizadas con verduras.",
- ex:[
- ["Práctica de técnica","Con el entrenador."],
- ["Jalón al pecho en máquina","Aprender postura y agarre."],
- ["Prensa de piernas","Solo con supervisión."],
- ["Estabilidad corporal","Según indicación del entrenador."]
- ]
-},
-{
- name:"Viernes",
- tag:"Movimiento suave",
- b:"Huevos, frijoles, tortillas y fruta.",
- l:"Carne molida con arroz y verduras.",
- s:"Licuado casero de leche, plátano y avena.",
- d:"Sándwich de pollo y verduras.",
- ex:[
- ["Paseo tranquilo","Elige una actividad que disfrutes."],
- ["Movilidad suave","Sin dolor ni forzar."]
- ]
-},
-{
- name:"Sábado",
- tag:"Actividad recreativa",
- b:"Molletes con frijoles y queso.",
- l:"Tacos de pollo con guacamole.",
- s:"Fruta y yogur.",
- d:"Ensalada de atún con tostadas.",
- ex:[
- ["Bicicleta tranquila","Si te gusta y te sientes bien."],
- ["Actividad recreativa","Diviértete sin exigirte."]
- ]
-},
-{
- name:"Domingo",
- tag:"Descanso",
- b:"Chilaquiles con huevo y fruta.",
- l:"Comida casera variada.",
- s:"Sándwich y leche.",
- d:"Quesadillas y verduras.",
- ex:[
- ["Descanso completo","Recupera energía."],
- ["Preparar la semana","Organiza tus horarios."]
- ]
-}
+const meals=[
+{day:"Lunes",type:"Día organizado · movimiento suave",items:[
+{name:"Desayuno · Huevos con frijoles",cost:"$25–$38",ingredients:["2 huevos","½ taza de frijoles cocidos","2 tortillas de maíz","1 naranja o mandarina","Un poco de aceite para cocinar"],steps:["Calienta los frijoles en una olla o sartén.","Cocina los huevos revueltos con un poco de aceite.","Sirve con tortillas y fruta lavada."],note:"Aporta proteína, fibra, energía y fruta."},
+{name:"Comida · Pollo con arroz y verduras",cost:"$40–$60",ingredients:["1 pieza o porción de pollo (aprox. 120–150 g crudo)","½–¾ taza de arroz cocido","½–1 taza de verduras (zanahoria, calabacita o brócoli)","Limón, ajo y aceite"],steps:["Cocina bien el pollo en sartén u olla hasta que esté completamente hecho.","Prepara el arroz siguiendo las instrucciones del paquete.","Cocina las verduras hasta que estén suaves y sirve todo junto."],note:"Combina proteína, cereales y verduras."},
+{name:"Merienda · Yogur con plátano y avena",cost:"$18–$30",ingredients:["1 envase o taza de yogur natural","1 plátano","2–3 cucharadas de avena","Canela opcional"],steps:["Lava y corta el plátano.","Mezcla con el yogur y la avena.","Agrega canela si te gusta."],note:"Una opción práctica entre comidas."},
+{name:"Cena · Quesadillas con aguacate",cost:"$28–$45",ingredients:["2–3 tortillas de maíz","Queso al gusto","¼–½ aguacate","Tomate y pepino"],steps:["Rellena las tortillas con queso y calienta hasta que se derrita.","Acompaña con aguacate y verduras lavadas."],note:"Una cena sencilla con lácteo, cereal y vegetales."}]},
+{day:"Martes",type:"Día de actividad tranquila",items:[
+{name:"Desayuno · Avena con leche y fruta",cost:"$20–$32",ingredients:["½ taza de avena","1 taza de leche","1 plátano o manzana","1 cucharada de crema de cacahuate (opcional)"],steps:["Calienta la avena con la leche, moviendo para que no se pegue.","Agrega la fruta picada y la crema de cacahuate si deseas."],note:"Aporta energía, fibra y calcio."},
+{name:"Comida · Tacos de carne con frijoles",cost:"$40–$65",ingredients:["100–130 g de carne de res","3 tortillas","½ taza de frijoles cocidos","Tomate, cebolla y cilantro","Limón"],steps:["Cocina completamente la carne en un sartén.","Calienta frijoles y tortillas.","Sirve en tacos con verduras y limón."],note:"Incluye proteína, hierro, fibra y energía."},
+{name:"Merienda · Sándwich de queso",cost:"$20–$32",ingredients:["2 rebanadas de pan","Queso panela o tipo manchego","Tomate y aguacate","1 fruta"],steps:["Arma el sándwich con queso y verduras.","Acompaña con una fruta."],note:"Fácil de llevar y preparar."},
+{name:"Cena · Tostadas de pollo",cost:"$30–$48",ingredients:["2 tostadas horneadas","Pollo cocido deshebrado","Lechuga y tomate","Aguacate y yogur natural o crema"],steps:["Coloca pollo sobre las tostadas.","Agrega verduras lavadas y aguacate.","Añade un poco de yogur o crema."],note:"Una mezcla variada de grupos de alimentos."}]},
+{day:"Miércoles",type:"Día de descanso",items:[
+{name:"Desayuno · Omelette con queso",cost:"$25–$38",ingredients:["2 huevos","Queso","Tomate y espinaca","2 tortillas o pan","1 fruta"],steps:["Bate los huevos y viértelos en un sartén a fuego medio.","Agrega verduras y queso.","Cocina completamente y acompaña con tortillas y fruta."],note:"Aporta proteína y variedad de vegetales."},
+{name:"Comida · Pescado con papa y verduras",cost:"$45–$75",ingredients:["120–150 g de pescado","1 papa mediana","Verduras al gusto","Limón y aceite"],steps:["Hornea o cocina el pescado hasta que esté bien cocido.","Cuece la papa hasta que esté suave.","Acompaña con verduras cocidas o ensalada lavada."],note:"Incluye proteína y una fuente de energía."},
+{name:"Merienda · Yogur con granola",cost:"$18–$32",ingredients:["1 taza de yogur natural","¼ taza de granola","Fruta picada"],steps:["Coloca el yogur en un recipiente.","Añade granola y fruta."],note:"Una merienda sencilla y variada."},
+{name:"Cena · Tacos de frijol y queso",cost:"$22–$35",ingredients:["3 tortillas","½ taza de frijoles","Queso","Aguacate y salsa"],steps:["Calienta los frijoles y úntalos en las tortillas.","Añade queso y calienta.","Sirve con aguacate y salsa."],note:"Los frijoles aportan fibra y proteína vegetal."}]},
+{day:"Jueves",type:"Día organizado · movimiento suave",items:[
+{name:"Desayuno · Hotcakes de avena",cost:"$22–$38",ingredients:["½ taza de avena molida","1 huevo","½ plátano","¼ taza de leche, aproximadamente","Yogur o fruta para acompañar"],steps:["Mezcla avena, huevo, plátano y leche hasta formar una masa.","Cocina porciones pequeñas en sartén ligeramente engrasado.","Acompaña con yogur o fruta."],note:"Incluye cereal, huevo y fruta."},
+{name:"Comida · Pasta con pollo",cost:"$38–$58",ingredients:["1 taza de pasta cocida","120 g de pollo","Tomate o salsa casera","Verduras (calabacita o zanahoria)","Aceite y especias"],steps:["Cuece la pasta según el empaque.","Cocina completamente el pollo en trozos.","Agrega salsa y verduras cocidas; mezcla con la pasta."],note:"Comida completa y fácil de preparar."},
+{name:"Merienda · Plátano con nueces",cost:"$18–$30",ingredients:["1 plátano","Un puñito de nueces o cacahuates"],steps:["Lava o pela la fruta.","Acompaña con nueces o cacahuates."],note:"Aporta fibra y grasas saludables."},
+{name:"Cena · Sincronizadas con verduras",cost:"$28–$42",ingredients:["2 tortillas de harina o maíz","Queso","Frijoles (opcional)","Tomate, pepino o zanahoria"],steps:["Rellena las tortillas con queso y, si quieres, frijoles.","Calienta en sartén por ambos lados.","Acompaña con verduras lavadas."],note:"Puedes variar el relleno según lo que haya en casa."}]},
+{day:"Viernes",type:"Día de actividad tranquila",items:[
+{name:"Desayuno · Huevos con frijoles",cost:"$25–$38",ingredients:["2 huevos","½ taza de frijoles","2 tortillas","Fruta"],steps:["Cocina los huevos completamente.","Calienta los frijoles y tortillas.","Sirve con fruta."],note:"Desayuno tradicional y variado."},
+{name:"Comida · Picadillo con arroz",cost:"$40–$60",ingredients:["100–130 g de carne molida","½ taza de arroz cocido","Papa, zanahoria y tomate","Cebolla y ajo"],steps:["Sofríe cebolla y ajo; agrega la carne y cocínala completamente.","Añade tomate y verduras picadas con un poco de agua.","Cocina hasta que las verduras estén suaves y acompaña con arroz."],note:"Aporta proteína, hierro y verduras."},
+{name:"Merienda · Licuado de plátano y avena",cost:"$18–$30",ingredients:["1 taza de leche","1 plátano","2 cucharadas de avena","Canela opcional"],steps:["Licúa la leche, plátano y avena.","Sirve recién preparado."],note:"Una bebida casera; también puedes comer los ingredientes por separado."},
+{name:"Cena · Sándwich de pollo",cost:"$28–$42",ingredients:["2 rebanadas de pan","Pollo cocido deshebrado","Tomate y lechuga","Aguacate o queso"],steps:["Coloca el pollo en el pan.","Añade verduras lavadas y aguacate o queso.","Sirve acompañado de fruta si te apetece."],note:"Una cena práctica y completa."}]},
+{day:"Sábado",type:"Actividad recreativa",items:[
+{name:"Desayuno · Molletes",cost:"$25–$40",ingredients:["1 bolillo","½ taza de frijoles","Queso","Pico de gallo"],steps:["Parte el bolillo y unta frijoles.","Agrega queso y calienta hasta derretir.","Acompaña con pico de gallo."],note:"Puedes acompañar con fruta y leche."},
+{name:"Comida · Tacos de pollo",cost:"$38–$55",ingredients:["120–150 g de pollo","3 tortillas","Aguacate","Tomate, cebolla y cilantro"],steps:["Cocina completamente el pollo y córtalo en tiras.","Calienta tortillas.","Arma tacos con pollo, verduras y aguacate."],note:"Combina proteína, cereal y vegetales."},
+{name:"Merienda · Fruta con yogur",cost:"$18–$30",ingredients:["1 taza de yogur","Fruta de temporada","Avena o granola opcional"],steps:["Lava y corta la fruta.","Mezcla con yogur y agrega avena si deseas."],note:"Ajusta la fruta a la temporada y disponibilidad."},
+{name:"Cena · Tostadas de atún",cost:"$30–$48",ingredients:["1 lata de atún","2 tostadas","Tomate, pepino y lechuga","Aguacate y limón"],steps:["Escurre el atún.","Mezcla con verduras lavadas y limón.","Sirve sobre tostadas con aguacate."],note:"Elige atún bajo en sodio cuando esté disponible y alterna pescados."}]},
+{day:"Domingo",type:"Descanso y preparación",items:[
+{name:"Desayuno · Chilaquiles con huevo",cost:"$28–$45",ingredients:["Totopos horneados o tortillas","2 huevos","Salsa de tomate","Queso y frijoles opcionales","Fruta"],steps:["Calienta la salsa en sartén.","Añade totopos brevemente para que se suavicen.","Sirve con huevos cocinados completamente y fruta."],note:"Puedes acompañar con frijoles para más variedad."},
+{name:"Comida · Plato casero familiar",cost:"$35–$65",ingredients:["Pollo, pescado, huevo o frijoles","Arroz, papa o tortillas","Verduras disponibles","Fruta o agua simple"],steps:["Elige una fuente de proteína.","Acompaña con arroz, papa o tortillas.","Añade verduras y fruta de temporada."],note:"Aprovecha la comida que preparen en casa."},
+{name:"Merienda · Sándwich y leche",cost:"$20–$35",ingredients:["2 rebanadas de pan","Queso o crema de cacahuate","1 taza de leche","Fruta opcional"],steps:["Prepara el sándwich con el relleno elegido.","Acompaña con leche y fruta."],note:"Una opción sencilla entre comidas."},
+{name:"Cena · Quesadillas con verduras",cost:"$25–$40",ingredients:["2–3 tortillas","Queso","Calabacita o champiñones","Aguacate"],steps:["Cocina las verduras en sartén.","Rellena tortillas con queso y verduras.","Calienta hasta que el queso se derrita."],note:"Puedes agregar frijoles o una proteína disponible."}]}
 ];
-
-const days = document.getElementById("days");
-
-function showDay(index) {
- const p = week[index];
-
- document.getElementById("dayTitle").textContent=p.name;
- document.getElementById("dayTag").textContent=p.tag;
-
- document.getElementById("breakfast").textContent=p.b;
- document.getElementById("lunch").textContent=p.l;
- document.getElementById("snack").textContent=p.s;
- document.getElementById("dinner").textContent=p.d;
-
- document.getElementById("activityTag").textContent=p.tag;
-
- document.getElementById("exercises").innerHTML =
- p.ex.map((e,i)=>`
-  <div class="exercise">
-   <strong>${i+1}. ${e[0]}</strong>
-   <span class="small">${e[1]}</span>
-  </div>
- `).join("");
-
- document.querySelectorAll(".days button").forEach((button,i)=>{
-  button.classList.toggle("active",i===index);
- });
-
- document.querySelectorAll("#habits input").forEach((input,i)=>{
-  input.checked=localStorage.getItem("habit-"+new Date().toDateString()+"-"+i)==="true";
- });
+const gym=[
+["Sentadilla a banco","Piernas y cadera","Colócate frente a un banco estable, con los pies aproximadamente al ancho de caderas. Lleva la cadera hacia atrás y flexiona las rodillas para acercarte al banco; toca suavemente y vuelve a ponerte de pie. Mantén los pies apoyados y el movimiento controlado.","Dejar caer el cuerpo sobre el banco, juntar demasiado las rodillas o levantar los talones.","Aprende primero el movimiento sin carga y con supervisión."],
+["Remo sentado en máquina","Espalda y brazos","Ajusta el asiento para alcanzar las agarraderas sin encorvarte. Mantén el pecho cómodo y la espalda neutra. Lleva las agarraderas hacia el torso sin impulso y regresa lentamente, sin bloquear ni tirar bruscamente de los hombros.","Balancear el tronco, encoger los hombros o jalar con tirones.","Pide al entrenador que ajuste asiento y recorrido."],
+["Press de pecho en máquina","Pecho, hombros y brazos","Ajusta el asiento para que las agarraderas queden aproximadamente a la altura media del pecho. Apoya la espalda, empuja suavemente hacia delante y vuelve de forma controlada, sin bloquear los codos.","Arquear excesivamente la espalda, elevar hombros o usar una posición incómoda.","No elijas la carga por tu cuenta; el entrenador debe ajustar la máquina."],
+["Jalón al pecho","Espalda y brazos","Si el entrenador lo autoriza, ajusta el soporte de muslos. Sujeta la barra con agarre cómodo y lleva hacia la parte alta del pecho sin inclinarte mucho hacia atrás. Regresa lentamente arriba.","Jalar detrás de la nuca, balancearse o tirar con impulso.","Pide que te enseñen el agarre y el ajuste de la máquina."],
+["Puente de glúteos","Cadera y zona media","Acostado boca arriba sobre una colchoneta, con rodillas flexionadas y pies apoyados, eleva la pelvis suavemente hasta alinear cadera y tronco. Baja con control y respira normalmente.","Arquear la espalda para subir más o contener la respiración.","Hazlo solo si el profesional confirma que es adecuado para ti."],
+["Prensa de piernas","Piernas y cadera","Es una máquina que requiere ajuste individual. El instructor debe mostrarte cómo colocar los pies, regular el asiento y mantener la espalda apoyada. El movimiento debe ser corto, cómodo y controlado según su indicación.","Bajar demasiado, despegar la pelvis del respaldo o bloquear las rodillas.","No la pruebes solo ni selecciones peso sin el instructor."]
+];
+function renderDays(){
+const box=document.getElementById("days");
+meals.forEach((d,i)=>{let b=document.createElement("button");b.className="day";b.textContent=d.day.slice(0,3);b.onclick=()=>showDay(i);box.appendChild(b)});
 }
-
-week.forEach((day,index)=>{
- const button=document.createElement("button");
- button.textContent=day.name.substring(0,3);
- button.onclick=()=>showDay(index);
- days.appendChild(button);
-});
-
-document.querySelectorAll("#habits input").forEach((input,i)=>{
- input.addEventListener("change",()=>{
-  localStorage.setItem("habit-"+new Date().toDateString()+"-"+i,input.checked);
- });
-});
-
-const today=(new Date().getDay()+6)%7;
-showDay(today);
-
+function mealHTML(m){return `<div class="meal"><div class="mealhead"><strong>${m.name}</strong><span class="cost">${m.cost}</span></div><div class="details"><b>Ingredientes:</b><ul>${m.ingredients.map(x=>`<li>${x}</li>`).join("")}</ul><b>Preparación:</b><ol>${m.steps.map(x=>`<li>${x}</li>`).join("")}</ol><p><b>¿Qué aporta?</b> ${m.note}</p></div></div>`}
+function showDay(i){
+let d=meals[i];document.getElementById("daytitle").textContent=d.day;document.getElementById("daytag").textContent=d.type;
+document.getElementById("daymeals").innerHTML=d.items.map(mealHTML).join("");
+document.querySelectorAll(".day").forEach((b,j)=>b.classList.toggle("active",j===i));
+document.getElementById("dayactivity").innerHTML=i===2||i===6?`<p class="muted">Día para descansar, convivir y recuperar energía. Si te apetece, realiza actividades cotidianas tranquilas.</p>`:`<p class="muted">Actividad recreativa y movilidad cómoda. El gimnasio queda pendiente de valoración médica y supervisión profesional.</p>`;
+}
+document.getElementById("allfood").innerHTML=meals.map(d=>`<h3 style="margin-top:22px">${d.day}</h3>${d.items.map(mealHTML).join("")}`).join("");
+document.getElementById("allgym").innerHTML=gym.map((g,i)=>`<div class="exercise"><h3>${i+1}. ${g[0]}</h3><span class="tag">${g[1]}</span><p><b>Cómo se realiza:</b> ${g[2]}</p><p><b>Errores que debes evitar:</b> ${g[3]}</p><p><b>Seguridad:</b> ${g[4]}</p></div>`).join("");
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(s=>s.hidden=s.id!==b.dataset.tab)});
+renderDays();
+const today=(new Date().getDay()+6)%7;showDay(today);
+const key="miplanfit-habits-"+new Date().toDateString();
+document.querySelectorAll("#habits input").forEach((el,i)=>{el.checked=(JSON.parse(localStorage.getItem(key)||"[]")[i]===true);el.addEventListener("change",()=>{let a=[...document.querySelectorAll("#habits input")].map(x=>x.checked);localStorage.setItem(key,JSON.stringify(a));});});
 </script>
 </body>
 </html>
